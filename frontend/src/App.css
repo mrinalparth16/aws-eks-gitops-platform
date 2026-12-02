@@ -1,0 +1,230 @@
+/* =========================================================
+   App layout and component styles
+   ========================================================= */
+
+/* ── Layout ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #0f2744 100%);
+  border-bottom: 1px solid #1e40af33;
+  padding: 1.5rem 0;
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-icon { font-size: 1.75rem; }
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+}
+
+.header-subtitle {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.main {
+  flex: 1;
+  max-width: 860px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Cards ── */
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+/* ── Status bar ── */
+.status-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-green { background: #22c55e; box-shadow: 0 0 6px #22c55e88; }
+.dot-red   { background: #ef4444; box-shadow: 0 0 6px #ef444488; }
+
+.status-label { font-size: 0.875rem; color: #94a3b8; }
+.text-green   { font-size: 0.875rem; color: #22c55e; font-weight: 600; }
+.text-red     { font-size: 0.875rem; color: #ef4444; font-weight: 600; }
+
+/* ── Add task form ── */
+.add-form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input:focus { border-color: #3b82f6; }
+.input::placeholder { color: #475569; }
+
+.btn {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:not(:disabled):hover { opacity: 0.85; }
+.btn:not(:disabled):active { transform: scale(0.97); }
+
+.btn-add {
+  background: #3b82f6;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.btn-delete {
+  background: #ef44441a;
+  color: #ef4444;
+  border: 1px solid #ef444433;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.error-msg {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #f87171;
+}
+
+/* ── Task list ── */
+.task-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.task-count {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  transition: border-color 0.15s;
+}
+
+.task-item:hover { border-color: #334155; }
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-date {
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+.placeholder {
+  color: #475569;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.75rem;
+  color: #334155;
+  border-top: 1px solid #1e293b;
+}
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  h1 { font-size: 1.3rem; }
+  .add-form { flex-direction: column; }
+  .status-row { gap: 1rem; }
+}
