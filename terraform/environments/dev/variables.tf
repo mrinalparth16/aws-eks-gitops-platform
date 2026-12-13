@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "environment" {
   description = "The environment name "
   type        = string
-  default     = "Dev"
+  default     = "dev"
 }
 
 variable "project_name" {
@@ -16,8 +16,31 @@ variable "project_name" {
   default     = "devops-task-dashboard"
 }
 
-variable "aws_region" {
-  description = "AWS region for the infrastructure"
+
+# VPC CIDR
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
   type        = string
-  default     = "ap-south-1"
+  default     = "10.0.0.0/16"
+}
+
+# Availability zones
+variable "availability_zones" {
+  description = "Availability zones for the VPC"
+  type        = list(string)
+  default     = ["ap-south-1a", "ap-south-1b"]
+}
+
+# Public subnet CIDRs
+variable "public_subnet_cidrs" {
+  description = "CIDR blocks for public subnets"
+  type        = list(string)
+  default     = ["10.0.1.0/24", "10.0.2.0/24"]
+}
+
+# Private subnet CIDRs
+variable "private_subnet_cidrs" {
+  description = "CIDR blocks for private subnets"
+  type        = list(string)
+  default     = ["10.0.11.0/24", "10.0.12.0/24"]
 }
